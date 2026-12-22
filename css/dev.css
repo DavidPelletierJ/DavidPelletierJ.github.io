@@ -1,0 +1,95 @@
+/* Developer Mode: the control in the menu is in base styles; everything else is fetched with js/dev.js */
+.dev{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#0b0d11f5;border-top:1px solid #eff1f42e;color:#d9dde4;transform:translateY(102%);transition:transform .38s cubic-bezier(.32,.72,0,1);font-size:.88rem;line-height:1.5;padding-bottom:env(safe-area-inset-bottom)}
+@supports (backdrop-filter:blur(1px)){.dev{background:#0b0d11d9;backdrop-filter:blur(26px) saturate(1.3)}}
+.dev-on .dev{transform:none;transition-duration:.46s}
+.dev-in{width:var(--col);margin-inline:auto}
+.dev button,.dev input{font:inherit;color:inherit}
+.dev button{background:none;border:0;cursor:pointer}
+.dev :focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:6px}
+.dev-top{display:flex;align-items:center;gap:8px;height:52px;border-bottom:1px solid #eff1f41f}
+.dev-t{font-weight:650;color:var(--ink);margin-right:clamp(10px,2vw,30px);white-space:nowrap}
+.dev-go{display:flex;gap:2px;min-width:0;overflow-x:auto;scrollbar-width:none;margin-right:auto;align-self:stretch}
+.dev-go button{position:relative;padding:0 12px;white-space:nowrap;color:#a4acb8;transition:color .18s ease}
+.dev-go button::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;background:var(--teal);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s var(--ease-out)}
+.dev-go button[aria-current]{color:var(--ink)}.dev-go button[aria-current]::after{transform:none}
+.dev-b{display:inline-grid;place-items:center;min-height:34px;min-width:34px;padding:0 13px!important;border-radius:9px;box-shadow:inset 0 0 0 1px #ffffff2e;font-weight:550!important;white-space:nowrap;transition:transform .16s var(--ease-out),background-color .18s ease,box-shadow .18s ease}
+.dev-b:active{transform:scale(.97)}
+.dev-b svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.dev-b[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--teal);background:#2dd4bf1f}
+.dev-panes{display:none}
+.dev-body{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.35fr) minmax(0,1.15fr)}
+.dev-c{position:relative;min-width:0;height:236px;padding:12px clamp(16px,1.9vw,34px) 10px;border-left:1px solid #eff1f41f;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#ffffff33 transparent;overscroll-behavior:contain}
+.dev-c:first-child{border-left:0;padding-left:0}.dev-c:last-child{padding-right:0}
+.dev h2{font-size:.88rem;font-weight:550;line-height:1.4;color:#a4acb8;letter-spacing:0}
+.dev h3:not(.vh){margin-top:2px;font-size:1.12rem;font-weight:650;line-height:1.3;color:var(--ink);padding-right:128px}
+.dev-c p{margin-top:8px;max-width:58ch;color:#c3cad4}
+.dev-pager{position:absolute;right:clamp(16px,1.9vw,34px);top:12px;display:flex;align-items:center;gap:8px;color:#a4acb8;font-variant-numeric:tabular-nums}
+.dev-pager[hidden]{display:none}.dev-pager .dev-b{padding:0!important}
+.dev-row{display:flex;align-items:center;gap:14px;min-height:38px}.dev-row>span{width:58px;flex:none;color:#a4acb8}
+.dev-room{margin-top:0}.dev-room[hidden]{display:none}
+.dev-seg{display:flex;flex:1;padding:3px;border-radius:10px;background:#ffffff0f}
+.dev-seg button{flex:1;min-height:28px;padding:0 8px;border-radius:7px;color:#b6bdc8;white-space:nowrap;transition:background-color .18s ease,color .18s ease}
+.dev-seg button[aria-pressed=true]{background:#eff1f4;color:#0a0c10;font-weight:650}
+.dev-sl{display:grid;grid-template-columns:1fr 1fr;gap:0 26px;margin-top:2px}
+.dev-sl label{display:grid;grid-template-columns:58px minmax(0,1fr) 42px;align-items:center;gap:14px;min-height:29px}
+.dev-sl label>span{color:#a4acb8}.dev-sl label>b{font-weight:400;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+.dev input[type=range]{--p:50%;appearance:none;-webkit-appearance:none;width:100%;height:28px;margin:0;background:linear-gradient(90deg,var(--teal) var(--p),#ffffff33 0) 0 50%/100% 2px no-repeat;cursor:pointer}
+.dev input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:3px;background:var(--ink);box-shadow:0 0 0 4px #0b0d11}
+.dev input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:3px;background:var(--ink);box-shadow:0 0 0 4px #0b0d11}
+.dev-b.wide{margin-top:6px;min-height:32px}
+.no-room .dev-facts{margin-top:10px}
+.dev-facts p{margin-top:8px;font-size:.84rem;line-height:1.45;color:#a4acb8}
+.dev-facts ol.two{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.dev-facts .two li i{background:var(--now,var(--teal))}
+.dev-facts h4{font-size:.88rem;font-weight:550;color:#a4acb8}
+.dev-facts ol{list-style:none;margin:6px 0 0;padding:0}
+.dev-facts li{position:relative;display:flex;justify-content:space-between;gap:16px;padding:4px 0 6px}
+.dev-facts li span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dev-facts li b,.dev-facts dd{white-space:nowrap}
+.dev-facts li b{font-variant-numeric:tabular-nums;color:var(--ink)}
+.dev-facts li i{position:absolute;left:0;bottom:0;width:100%;height:2px;background:#8b7cf6;transform:scaleX(var(--v));transform-origin:0 50%;transition:transform .25s var(--ease-out)}
+.dev-facts li:first-child i{background:var(--teal)}
+.dev-facts dl,.dev dl#devNums{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;margin:0}
+.dev dl>div{display:flex;justify-content:space-between;gap:12px;min-height:29px;align-items:center;border-bottom:1px solid #ffffff14}
+.dev dt{color:#a4acb8;white-space:nowrap}.dev dd{margin:0;text-align:right;color:var(--ink);font-weight:550;font-variant-numeric:tabular-nums}
+.dev-fine{font-size:.8rem;line-height:1.45;color:#a4acb8!important}
+
+/* what is drawn over the page */
+.dev-marks{position:fixed;inset:0;z-index:35;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .2s ease;--line:#eff1f4}
+.dev-on .dev-marks{opacity:1;transition:opacity .4s ease .12s}
+.dev-marks[hidden]{display:none}
+.dev-marks .g{position:absolute;left:0;top:0;background:repeating-linear-gradient(90deg,#eff1f440 0 7px,transparent 7px 12px);width:100%;height:1px;clip-path:inset(0 100% 0 0);transition:clip-path .7s cubic-bezier(.77,0,.175,1)}
+.dev-marks .g.v{width:1px;height:100%;background:repeating-linear-gradient(180deg,#eff1f440 0 7px,transparent 7px 12px);clip-path:inset(0 0 100% 0)}
+.dev-on .dev-marks .g{clip-path:inset(0)}
+.dev-marks .dm{position:absolute;left:0;top:0}
+.dm s{position:absolute;inset:-1px;--c:var(--teal);background:linear-gradient(var(--c),var(--c)) 0 0/14px 1.5px,linear-gradient(var(--c),var(--c)) 0 0/1.5px 14px,linear-gradient(var(--c),var(--c)) 100% 0/14px 1.5px,linear-gradient(var(--c),var(--c)) 100% 0/1.5px 14px,linear-gradient(var(--c),var(--c)) 0 100%/14px 1.5px,linear-gradient(var(--c),var(--c)) 0 100%/1.5px 14px,linear-gradient(var(--c),var(--c)) 100% 100%/14px 1.5px,linear-gradient(var(--c),var(--c)) 100% 100%/1.5px 14px;background-repeat:no-repeat}
+.dm span,.dp{position:absolute;padding:2px 8px;border-radius:5px;background:#0b0d11e0;box-shadow:inset 0 0 0 1px #ffffff26;color:var(--ink);font-size:.78rem;font-weight:550;line-height:1.5;white-space:pre;font-variant-numeric:tabular-nums}
+.dm span{left:0;top:-28px}.dm.low span{top:6px;left:auto;right:6px}
+.dp{left:0;top:0}
+.dev-marks svg{position:absolute;inset:0;width:100%;height:100%}
+.dev-marks path{fill:none;stroke:var(--line);stroke-width:1;opacity:.75}.dev-marks circle{fill:var(--teal)}
+.dev-on body{padding-bottom:var(--dev-h,0)}
+.dev-on{scroll-padding-bottom:var(--dev-h,0)}
+.dev-on .turn{visibility:hidden}
+.dev-on .say{bottom:calc(var(--dev-h,0px) + 18px)}
+
+/* on a phone the words over the room step aside while it is being looked into */
+@media (max-aspect-ratio:23/20){.hero .copy{transition:opacity .3s ease,visibility .3s}.dev-on .hero .copy{opacity:0;visibility:hidden;pointer-events:none}}
+
+@media (max-width:1180px){.dev-body{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr)}.dev-facts dl,.dev dl#devNums{grid-template-columns:1fr}.dev-sl{grid-template-columns:1fr}}
+/* phones and small tablets: one pane at a time, in a sheet that leaves more than half of the page in view */
+@media (max-width:900px){
+  .dev-top{height:auto;flex-wrap:wrap;gap:0 8px;padding-top:8px;border:0}
+  .dev-t{margin-right:auto}
+  .dev-b{min-height:40px;min-width:40px}
+  .dev-go{order:3;width:100%;height:44px;margin:4px 0 0;border-bottom:1px solid #eff1f41f}.dev-go button:first-child{padding-left:0}.dev-go button:first-child::after{left:0}
+  .dev-panes{display:flex;gap:0;margin-top:10px;padding:3px;border-radius:10px;background:#ffffff0f}
+  .dev-panes button{flex:1;min-height:38px;border-radius:8px;color:#b6bdc8}.dev-panes button[aria-pressed=true]{background:#eff1f4;color:#0a0c10;font-weight:650}
+  .dev-body{display:block}
+  .dev-c{display:none;height:min(188px,25svh);min-height:150px;padding:12px 0 14px;border:0}
+  .dev[data-pane=notes] [data-c=notes],.dev[data-pane=controls] [data-c=controls],.dev[data-pane=numbers] [data-c=numbers]{display:block}
+  .dev-pager{right:0;top:8px}.dev-row{min-height:44px}.dev-seg button{min-height:38px;padding:0 5px}.dev-sl label{min-height:44px}
+  .dev-facts dl,.dev dl#devNums{grid-template-columns:1fr 1fr;gap:0 18px}
+}
+@media (max-width:480px){.dev-facts dl,.dev dl#devNums{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.dev,.dev-marks,.dev-marks .g{transition:none}}

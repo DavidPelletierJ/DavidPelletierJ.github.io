@@ -1,0 +1,148 @@
+/* ================= Panorama: the showcase =================
+   A dark lake shore at night. On the left the app's real dashboard stands on the wet shore as a lit display, with a moon and
+   mountains behind it and a small range of sample readings in front of it (js/lab/panorama.js draws the place into .pc-room,
+   behind everything else). On the right, the words, the views, and Scout. On narrow and tall screens: the words, the display
+   with its range, then the views. */
+.pc{padding-block:0;--tint:#80EFDC}
+.pc-show{--drop:.3;--pad:clamp(20px,3.4svh,64px);position:relative;isolation:isolate;container-type:inline-size}
+/* the canvas lies over the display and has a hole where it is, so the range can stand in front of the picture */
+.pc .pc-room{position:absolute;inset:0;z-index:2;pointer-events:none}
+.pc-copy,.pc-views,.pc-read{position:relative;z-index:3}
+/* the cubes come in out of the dark, not from behind an edge, and the shore fades out into the next section */
+.pc-room>canvas{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 130px,#000 88%,transparent);mask-image:linear-gradient(180deg,transparent 0,#000 130px,#000 88%,transparent)}
+.pc-sky{display:none}
+/* w: the display is as wide as its column allows, never so tall that the range in front of it falls off the screen, and never
+   much wider than the screenshot itself, so it stays sharp */
+.pc-grid{--c:min(1440px,100cqw - 2*var(--gut));--w:min(var(--c)*.63,max(720px,(100svh - 164px)*1.143),1230px);--h:calc(var(--w)*.6729);--perch:clamp(100px,var(--w)*.165,196px);display:grid;grid-template-columns:var(--w) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:clamp(32px,4vw,104px);padding-top:var(--pad)}
+.pc-app{grid-column:1;grid-row:1/4;align-self:start;position:relative;z-index:1;height:var(--h);margin-bottom:calc(var(--h)*var(--drop) + 64px + clamp(20px,5svh,72px));transform-origin:0 0;border-radius:7px;background:#0f2436 url(../img/world/range.webp) 58% 30%/auto 128%}
+.pc-copy{grid-column:2;grid-row:1;padding-top:clamp(0px,1.2svh,44px)}
+.pc .h2{font-size:clamp(2.5rem,4.35vw,5rem);line-height:1}
+.pc-sub{margin-top:.5em;font-size:clamp(1.12rem,1.45vw,1.6rem);font-weight:500;letter-spacing:-.012em;color:#A9EFE3}
+.pc-copy .lede{margin-top:clamp(14px,2.2svh,24px);max-width:40ch;color:#CDD5DE}
+.pc-copy .actions{margin-top:clamp(18px,3svh,30px)}
+.pc-status{display:flex;align-items:baseline;gap:10px;margin-top:16px;color:#B4BECA}
+.pc-status span{text-wrap:balance}
+.pc-status b{font-weight:600;color:var(--ink)}
+.pc-status>i{flex:none;width:8px;height:8px;border-radius:2px;background:#80EFDC;box-shadow:0 0 14px #80efdc99}
+.pc-views{grid-column:2;grid-row:2;margin-top:clamp(16px,2.8svh,42px)}
+
+/* the views */
+.pc-rail{display:flex;flex-wrap:wrap;gap:0 clamp(14px,1.55vw,28px);box-shadow:inset 0 -1px #ffffff24;width:fit-content;max-width:100%}
+.pc-rail button{position:relative;min-height:46px;padding:10px 0 12px;font-weight:600;font-size:.98rem;color:#B0BAC6;transition:color .2s ease}
+.pc-rail button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--teal);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s var(--ease-out)}
+.pc-rail [aria-selected=true]{color:var(--ink)}
+.pc-rail [aria-selected=true]::after{transform:none}
+.pc-cap{margin-top:14px;font-size:.96rem;line-height:1.5;color:#C3CCD6;max-width:44ch;min-height:4.5em}
+
+/* ---- the display ---- */
+.pc .d-shot{position:absolute;inset:0;display:grid;place-items:center;width:100%;height:100%;border-radius:inherit;background:none;box-shadow:0 0 0 1px #ffffff14;overflow:hidden}
+.pc .d-shot[hidden]{display:none}
+.pc .d-shot:focus-visible{outline-offset:5px}
+.pc .d-shot img{width:100%;height:100%;object-fit:cover;transform:none;transition:none}
+.pc .d-shot.set{animation:dset .55s var(--ease-out)}
+.pc .d-shot.set img{width:58%;height:auto;object-fit:contain;border-radius:8px;box-shadow:0 0 0 1px #ffffff1a,0 34px 80px -18px #02040ae0}
+.pc .d-shot.tall img{width:62%}
+@keyframes dset{from{opacity:0}}
+.pc .d-shot.set img{animation:drise .6s var(--ease-out)}
+@keyframes drise{from{opacity:0;transform:translateY(14px) scale(.985)}}
+.d-spot{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .4s ease;pointer-events:none}
+.d-spot path{fill:#070b1394}
+.d-spot .ring{fill:none;stroke:#80EFDC;stroke-width:1.6;opacity:.75}
+[data-view=activity] .d-spot[data-for=activity],[data-view=scout] .d-spot[data-for=scout]{opacity:1}
+
+/* ---- six minutes, under the range: the marks and the slider are one ruler ---- */
+.pc-time{position:absolute;z-index:3;left:var(--x,0);top:calc(var(--y,0px) + 4px);width:var(--tw,var(--w));height:44px;opacity:0;transition:opacity .5s ease}
+.pc-time.set{opacity:1}
+.pc-ticks{position:absolute;inset:0;font-size:.8rem;font-weight:500;color:#97A3B0;font-variant-numeric:tabular-nums;pointer-events:none}
+.pc-ticks::before{content:"";position:absolute;left:0;right:0;top:12px;height:1px;background:#ffffff2e}
+.pc-ticks>i{position:absolute;top:22px;transform:translateX(-50%);font-style:normal}
+.pc-ticks>i::before{content:"";position:absolute;left:50%;top:-14px;width:1px;height:8px;background:#ffffff4d}
+.pc-ticks>b{position:absolute;top:8px;width:9px;height:9px;margin-left:-4.5px;border-radius:2px;background:#FFB84F}
+.pc-time input{position:absolute;left:-11px;top:-9px;width:calc(100% + 22px);height:44px;margin:0;-webkit-appearance:none;appearance:none;background:none;cursor:grab;touch-action:pan-y}
+.pc-time input:active{cursor:grabbing}
+.pc-time input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:6px;background:#EAFBF7;border:6px solid #0b1a20;box-shadow:0 0 0 1.5px #EAFBF7,0 0 18px #80efdc66;transition:transform .16s var(--ease-out)}
+.pc-time input::-moz-range-thumb{box-sizing:border-box;width:22px;height:22px;border-radius:6px;background:#EAFBF7;border:6px solid #0b1a20;box-shadow:0 0 0 1.5px #EAFBF7,0 0 18px #80efdc66}
+.pc-time input::-webkit-slider-runnable-track{height:44px;display:flex;align-items:center}
+.pc-time input:focus-visible{outline:none}
+.pc-time input:focus-visible::-webkit-slider-thumb{outline:2px solid var(--teal);outline-offset:4px}
+.pc-time input:focus-visible::-moz-range-thumb{outline:2px solid var(--teal);outline-offset:4px}
+
+/* what was running at that moment */
+.pc-read{grid-column:2;grid-row:3;align-self:start;max-width:calc(min(100%,470px) - var(--perch)*.62 - 26px);margin-top:8px;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .3s ease,transform .4s var(--ease-out),visibility 0s .3s;font-variant-numeric:tabular-nums}
+[data-view=activity] .pc-read{opacity:1;visibility:visible;transform:none;transition-delay:.05s,.05s,0s}
+.pc-read .t{display:flex;align-items:baseline;gap:.6em;color:#C3CCD6;font-size:.96rem}
+.pc-read .t b{font-size:1.9rem;font-weight:600;letter-spacing:-.03em;color:var(--ink)}
+.pc-read li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;margin-top:7px;font-size:.92rem;color:#DDE3EA}
+.pc-read li b{font-weight:600}
+.pc-read li>i{grid-column:1/-1;height:3px;background:#ffffff1f}
+.pc-read li>i>i{display:block;height:100%;background:linear-gradient(90deg,#7862fa,#38dcc6);transform-origin:0 50%;transition:transform .18s ease-out}
+
+/* where Scout stands: an empty place the scene puts the tile in */
+.pc-perch{position:absolute;z-index:3;right:calc((100cqw - var(--c))/2 + 2.5%);top:max(calc(var(--pad) + var(--h)*1.27 - var(--perch)),var(--low,0px));width:var(--perch);height:var(--perch);border-radius:23%;cursor:pointer}
+[data-view=scout] .pc-perch{width:calc(var(--perch)*1.28);height:calc(var(--perch)*1.28);top:max(calc(var(--pad) + var(--h)*1.37 - var(--perch)*1.28),var(--low,0px));right:calc((100cqw - var(--c))/2 + 1.5%)}
+[data-view=activity] .pc-perch{width:calc(var(--perch)*.62);height:calc(var(--perch)*.62);top:max(calc(var(--pad) + var(--h)*1.2 - var(--perch)*.62),var(--low,0px));right:calc((100cqw - var(--c))/2)}
+.pc-perch img{width:100%;height:auto;opacity:0}
+.plain .pc-perch img{opacity:1}
+
+.pc-tip{position:absolute;left:0;top:0;z-index:2;display:flex;flex-direction:column;padding:7px 12px 8px;border-radius:7px;background:#EFF4F7;color:#0A0F14;font-size:.86rem;line-height:1.3;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .12s ease;box-shadow:0 8px 24px #0009;font-variant-numeric:tabular-nums}
+.pc-tip.on{opacity:1}
+.pc-tip b{font-weight:700}
+.pc-tip span{color:#43505c;font-weight:500}
+.pc-show.aim{cursor:pointer}
+
+/* no 3D: the mountains are a picture and the readings a flat chart */
+.plain .pc-sky{display:block;position:absolute;inset:0 0 auto;height:calc(var(--pad) + min(64vw,80svh));z-index:-2;background:linear-gradient(90deg,#050a1266,#050a12c4 62%),url(../img/world/first.webp) 62% 30%/cover;-webkit-mask-image:linear-gradient(180deg,transparent,#000 20%,#000 70%,transparent);mask-image:linear-gradient(180deg,transparent,#000 20%,#000 70%,transparent)}
+.plain .pc-app{box-shadow:0 0 0 6px #18202c,0 40px 90px -30px #000,0 0 180px -40px #4a3cc0}
+.pc-flat{grid-column:1;grid-row:1/4;align-self:start;width:var(--w);height:calc(var(--h)*.24);margin-top:calc(var(--h) + var(--h)*.1)}
+.plain .pc-time{left:auto;top:calc(var(--pad) + var(--h)*1.36);width:var(--w);opacity:1}
+
+@media (hover:hover) and (pointer:fine){
+  .pc-rail button:hover{color:var(--ink)}
+  .pc .d-shot:hover img{transform:none}
+  .pc-time input:hover::-webkit-slider-thumb{transform:scale(1.12)}
+}
+@media (min-width:2200px){.pc-grid{--c:min(2080px,100cqw - 2*var(--gut))}}
+
+/* ---- narrow or tall screens: words, display and range, views ---- */
+@media (max-width:999px),(max-aspect-ratio:1/1){
+  .pc-show{--drop:.5}
+  .pc-grid{--w:100%;--h:calc((100cqw - 2*var(--gut))*.6729);--perch:clamp(84px,20cqw,150px);grid-template-columns:minmax(0,1fr);grid-template-rows:none;padding-top:clamp(56px,9svh,96px)}
+  .pc-copy,.pc-views,.pc-app,.pc-read,.pc-flat{grid-column:1;grid-row:auto}
+  .pc-copy{padding-top:0}
+  .pc .h2{font-size:clamp(2.9rem,12vw,5.4rem)}
+  .pc-copy .lede{max-width:46ch}
+  .pc-app{margin:clamp(104px,29vw,210px) 0 calc(var(--h)*var(--drop) + 62px);height:var(--h)}
+  .pc-views{margin-top:0}
+  .pc-rail{width:100%;justify-content:space-between;gap:0 10px}
+  .pc-cap{min-height:calc(var(--perch) + 16px);padding-right:calc(var(--perch) + 18px);max-width:none}
+  .pc .pc-perch{position:relative;grid-column:1;justify-self:end;right:0;top:auto;width:var(--perch);height:var(--perch);margin-top:calc(-1*var(--perch))}
+  .pc-read{max-width:none;margin-top:6px;margin-bottom:clamp(56px,9svh,96px)}
+  .plain .pc-app{margin-bottom:0}
+  .pc-flat{margin:calc(var(--h)*.12) 0 60px;height:calc(var(--h)*.36)}
+  .plain .pc-time{position:relative;top:auto;margin-top:-54px;margin-bottom:16px;width:100%}
+}
+@media (max-width:600px){
+  .pc-copy .actions .btn{flex:1 1 auto;justify-content:center}
+  .pc-ticks>i:nth-of-type(even){display:none}
+  .pc-ticks>i:nth-of-type(even)::before{display:none}
+}
+@media (max-width:359px){.pc-rail button{font-size:.88rem}}
+/* a small landscape screen: less beside the display, and Scout stands lower */
+@media (min-width:1000px) and (max-width:1239px) and (min-aspect-ratio:1/1){
+  .pc-grid{--w:calc(var(--c)*.61);--perch:104px;column-gap:32px}
+  .pc-copy .lede{font-size:1.02rem;line-height:1.55}
+  .pc-copy [data-dash]{display:none}
+  .pc-rail{gap:0 12px}.pc-rail button{font-size:.9rem}
+  .pc-cap{min-height:6em;font-size:.92rem}
+  .pc-read{min-height:140px}
+  .pc .pc-perch,.pc [data-view=scout] .pc-perch{top:max(calc(var(--pad) + var(--h)*1.66 - 104px),var(--low,0px));width:104px;height:104px}
+  .pc [data-view=activity] .pc-perch{top:max(calc(var(--pad) + var(--h)*1.66 - 64px),var(--low,0px));width:64px;height:64px}
+}
+/* laptops: both buttons stay on one line */
+@media (min-width:1240px) and (max-width:1540px){.pc-copy .actions{flex-wrap:nowrap;gap:10px}.pc-copy .actions .btn{padding-inline:17px;font-size:.97rem;white-space:nowrap}}
+@media (min-width:1240px) and (max-width:1400px){.pc-copy .actions .btn{padding-inline:15px;font-size:.94rem}.pc-copy .actions .btn svg{display:none}}
+/* a short screen (a small laptop) */
+@media (min-width:1000px) and (max-height:800px){.pc-show{--pad:16px}.pc-copy{padding-top:6px}.pc-copy .lede{margin-top:12px;font-size:1.04rem}.pc-views{margin-top:16px}.pc-status{margin-top:12px}}
+@media (prefers-reduced-motion:reduce){.pc .d-shot.set,.pc .d-shot.set img{animation:none}.d-spot,.pc-read{transition:none}}
+/* on narrow screens the time stands over Scout’s reflection */
+@media (max-width:999px){.pc-read .t span{color:var(--ink)}}

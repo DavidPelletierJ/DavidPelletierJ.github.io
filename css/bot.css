@@ -1,0 +1,30 @@
+/* David Bot: the blocks behind the chat. The chat itself is styled in sections.css. */
+.bot{--tint:#8B7CF6;position:relative;isolation:isolate}
+.bot-net{position:absolute!important;inset:clamp(-90px,-7vh,-30px) 0;z-index:-1;pointer-events:none;overflow:clip;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 13%,#000 87%,transparent);mask-image:linear-gradient(180deg,transparent 0,#000 13%,#000 87%,transparent)}
+/* the light the blocks stand in */
+.bot-net::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(46% 52% at 68% 46%,#4b3fb052,#342c8a24 52%,transparent 78%),radial-gradient(34% 44% at 92% 82%,#2f56c838,transparent 72%),radial-gradient(30% 40% at 40% 100%,#3a4fd626,transparent 72%)}
+.net-tip{position:absolute;left:0;top:0;z-index:3;max-width:min(300px,80vw);padding:8px 12px;border-radius:9px;background:#17182f;box-shadow:inset 0 0 0 1px #a99fff4d,0 14px 34px -14px #000;color:#eceaff;font-size:.86rem;line-height:1.4;opacity:0;transition:opacity .14s ease;will-change:transform}
+.net-tip.on{opacity:1}
+.over-block{cursor:pointer}
+.chat{transition:box-shadow .6s ease}
+/* like Panorama's display, the chat stands at an angle in its room and turns to face whoever uses it. It turns about its near
+   edge, so it never moves out from under the pointer */
+@media (min-width:1181px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .net-on .bot-stage{perspective:1500px}
+  .net-on .chat{transform:rotateY(-6.5deg);transform-origin:100% 50%;transition:box-shadow .6s ease,transform .8s var(--ease-out)}
+  .net-on .bot-stage:hover .chat,.net-on .chat:focus-within,.net-on .chat.thinking{transform:rotateY(0deg)}
+}
+.chat.got{box-shadow:inset 0 1px 0 #ffffff40,0 0 0 1px #2dd4bf80,0 60px 120px -60px #000,0 0 150px -46px #2dd4bf;transition-duration:.12s}
+@media (min-width:901px) and (min-aspect-ratio:23/20){
+  .bot-grid{grid-template-columns:minmax(0,.86fr) minmax(0,1fr);column-gap:clamp(56px,9vw,190px)}
+  .bot-stage{margin-right:clamp(0px,5.4vw,130px)}
+}
+/* on phones and tall windows the blocks have a room of their own between the words and the chat, and the light falls into the chat from above */
+@media (max-width:900px),(max-aspect-ratio:23/20){
+  .bot-grid{row-gap:0!important}
+  .bot-net{position:relative!important;inset:auto;height:clamp(250px,72vw,440px);margin:0 calc(50% - 50vw) -34px;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 16%,#000);mask-image:linear-gradient(180deg,transparent 0,#000 16%,#000)}
+  .bot-net::before{background:radial-gradient(60% 60% at 58% 62%,#4b3fb052,#342c8a24 52%,transparent 80%)}
+  .lab-off.bot-net{height:36px;margin-bottom:0}
+}
+.net-note{visibility:hidden;margin-top:clamp(26px,4vh,44px);max-width:34ch;font-size:.9rem;line-height:1.55;color:#a9abc4}
+.net-on .net-note{visibility:visible}.nogl .net-note,.net-gone .net-note{display:none}      /* its place is kept, so nothing moves when the picture arrives */

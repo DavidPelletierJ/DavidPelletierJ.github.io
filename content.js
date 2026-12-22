@@ -52,8 +52,11 @@ const SITE = {
     text: "The assistant on this website. It answers questions about my work using only answers I approved, word for word, and says so when it doesn’t have one.",
     credit: "I directed the content and design of the bot and the whole website, and reviewed each change before it went live. Built with Claude AI through detailed prompting.",
     facts: ["HTML, CSS and JavaScript", "Claude Code", "No template"],
-    // src is the still picture, shown to visitors who have animations turned off. Remove video and poster to show it to everyone.
-    shot: { src: "img/shots/website.webp", video: "img/shots/website.mp4", poster: "img/shots/website-start.webp", size: [1760, 1100], caption: "Scrolling the Home page and asking David Bot a question", alt: "David Pelletier’s portfolio website with the David Bot chat open" },
+    // David Bot as it looks on this version of the site
+    still: { src: "img/shots/david-bot.webp", w: 2400, h: 1350, caption: "David Bot on this website", alt: "David Bot’s section of this website. The chat panel shows a question about the project David is most proud of and the approved answer, with a block for each of the approved answers around it." },
+    // The video of the site as it is now. src and paused are for visitors who have animations turned off. Remove video and poster to show the picture to everyone.
+    shot: { src: "img/shots/david-bot-demo.webp", video: "img/shots/david-bot-demo.mp4", poster: "img/shots/david-bot-demo-start.webp", size: [1920, 1080], caption: "From the home page to David Bot: a typed question, and the approved answer it finds.", alt: "Silent recording of this website. The woven DP mark on the home page turns, the page scrolls past Panorama to David Bot, and the question “How does David fix a slow computer?” is typed and answered.",
+      paused: { caption: "A typed question, and the approved answer David Bot finds.", alt: "David Bot’s section of this website. The typed question “How does David fix a slow computer?” is followed by the approved answer: he checks what is using the most resources, makes sure the drivers are up to date and come from trusted sources, scans for viruses and malware, and confirms the hardware is working properly." } },
   },
 
   // Shown on Work under David Bot. "lead" is the strongest point: a label, the large sentence, and the rest of it.
@@ -69,32 +72,31 @@ const SITE = {
     ],
   },
 
-  // Shown on Work under the story, with its own page. "id" is the end of its web address.
+  // Panorama, the featured project on Work. "id" is the end of its web address; the first version's address still leads here (js/site.js).
   app: {
-    id: "whats-using-my-pc", title: "What’s Using My PC",
-    icon: "img/app-icon.svg",
-    text: "A Windows app that shows what is using a computer’s storage, memory and startup, and lets people decide what to do about it. It asks before every change.",
-    credit: "The idea and direction are mine. Built in C# with Claude AI.",
-    link: "https://github.com/DavidPelletierJ/WhatsUsingMyPC",
-    // Always the newest release on GitHub.
-    download: "https://github.com/DavidPelletierJ/WhatsUsingMyPC/releases/latest/download/WhatsUsingMyPC.exe",
-    downloadNote: "For 64-bit Windows. The file isn’t signed, so Windows may show a warning.",
-    // All pictures were taken in Windows Sandbox with made-up apps and files.
-    shot: { src: "img/shots/app-overview.png", size: [1525, 975], caption: "The Overview tab, with made-up apps and files", alt: "App window listing what uses storage, with a panel that says 5.0 GB freed, 2 apps removed, 1 fewer app opens when you sign in" },
-    // The first one of these is also the picture on the Work page.
-    more: [
-      { src: "img/shots/app-startup.png", size: [1525, 975], caption: "Turning startup apps off, with undo", alt: "The Startup tab listing made-up apps, some marked Off, changed here, next to buttons to undo a change" },
-      { src: "img/shots/app-uninstall.png", size: [650, 497], caption: "The question before an uninstall", alt: "A window asking whether to uninstall a made-up app, with a warning that it can’t be undone" },
-    ],
-    // The strongest point, shown large: a label, the large sentence, and the rest of it.
-    lead: ["What went wrong", "An early version couldn’t account for 267 GB on my own drive, partly because Windows doesn’t list games from the Epic launcher.", "The app now explains about 98% of the drive."],
-    rows: [
-      ["The problem", "A full or slow PC rarely tells you why, and many cleanup tools decide for you."],
-      ["The idea", "Show the evidence first, then leave every decision to the person using it."],
-      ["The result", "On my own PC, uninstalling one game through Windows freed 90.3 GB, and the app measured the difference."],
-      ["Testing", "Features that change or remove things were tested in Windows Sandbox with made-up apps and files."],
+    id: "panorama", title: "Panorama", sub: "What’s Using My PC?",
+    icon: "img/panorama/scout.webp", scout: "img/panorama/scout-512.webp", owl: "img/panorama/scout-owl.webp", range: "img/world/range.webp",
+    text: "A PC slows down, recovers, and leaves you wondering what happened. Panorama shows which apps are using your computer and lets you go back to a slowdown you missed. Scout explains what changed in plain language.",
+    // THE ONE PLACE THAT DECIDES WHAT THE SITE OFFERS. While "download" is empty there is no download button anywhere, and the
+    // site shows "status" and "note" instead. For a public release: put the address of the verified installer in "download",
+    // and change "status" and "note" to what a visitor should know before running it. Nothing else has to change.
+    release: { name: "Preview 22", version: "0.22.0", status: "In private preview", note: "There’s no public download.", download: "" },
+    // The app's own screenshots, exactly as supplied with Preview 22. Every reading in them is a sample.
+    shots: {
+      dashboard: { src: "img/panorama/dashboard.webp", w: 1070, h: 720, caption: "The dashboard in Preview 22. All readings are samples.", alt: "Panorama’s Home view. Scout, an owl, reports that processor use has settled after a peak of 74.6% at 3:05:41 PM. Below are tiles for processor, memory, graphics and drive activity, and cards for the activity timeline, startup apps, storage and recent installs." },
+      tour: { src: "img/panorama/tour.webp", w: 514, h: 365, caption: "Step 1 of the tour in Preview 22", alt: "A window titled Meet Scout, step 1 of 4, with two tips: see what’s running, and find your way with Ctrl+K" },
+      setup: { src: "img/panorama/setup.webp", w: 750, h: 681, caption: "Setup in Preview 22", alt: "The Install Panorama window. It installs for one Windows account, offers a Start menu and a desktop shortcut, and says Panorama won’t start with Windows unless that is turned on in Settings" },
+    },
+    // The views on the homepage: what the display shows, and the line beside it
+    views: [
+      { key: "dashboard", name: "Dashboard", shot: "dashboard", text: "Processor, memory, graphics and drive use in one view. All readings are samples." },
+      { key: "activity", name: "Activity", shot: "dashboard", text: "A recorded peak stays on the timeline with the apps behind it. Drag through six minutes of sample readings to see how it built up." },
+      { key: "scout", name: "Scout", shot: "dashboard", text: "Scout points out meaningful changes and what to look at next. It can also flag processor or memory use that stays high." },
+      { key: "tour", name: "Tour", shot: "tour", text: "A four-step introduction, starting with the dashboard and how to find things." },
+      { key: "setup", name: "Setup", shot: "setup", text: "Setup is for one Windows account. Panorama doesn’t start with Windows unless you turn that on." },
     ],
   },
+
 
   learning: {
     title: "Learning to code",
@@ -416,8 +418,11 @@ const SITE = {
         a: "AI is changing how work in technology gets done, and the result depends on how well you ask. Good prompting means understanding the problem, explaining it clearly, giving the right context and checking the answer. Those skills matter everywhere in IT, and he practices them with every project he builds." },
       { id: "website", q: "How was this website made?", also: ["Who built this site?", "Did he build this site?", "Did he code this website?", "Who made this website?", "How long did this website take to build?", "How many prompts did this website take?", "What tools were used to build this site?"],
         a: "It was built by Claude AI through detailed prompting in December 2026. David directed every part of it in plain language: the content, the look and what each page needed to say. Claude wrote the HTML, CSS and JavaScript and tested the site at desktop and phone sizes, and David reviewed the work and refined it through many rounds of feedback. For David Bot, David answered 15 rounds of interview-style questions, and every one of its answers went live only after he approved it, which is why the bot only replies with his answers, word for word." },
-      { id: "pc-app", q: "What is What’s Using My PC?", also: ["Tell me about his Windows app", "What does his PC app do?", "Has he built an app?", "Has he made any software?", "What is his C# project?"],
-        a: "It’s a Windows app David came up with and directed, built in C# with Claude AI. It shows what is using a computer’s storage, memory and startup, and lets the user turn off startup apps, uninstall programs and delete files. It asks before every change." },
+      // NOT YET APPROVED BY DAVID: rewritten for Panorama Preview 22. The approved answer it replaces described the first version:
+      // "It’s a Windows app David came up with and directed, built in C# with Claude AI. It shows what is using a computer’s storage, memory and startup,
+      // and lets the user turn off startup apps, uninstall programs and delete files. It asks before every change."
+      { id: "pc-app", q: "What is Panorama?", also: ["Tell me about his Windows app", "What does his PC app do?", "Has he built an app?", "Has he made any software?", "What is his C# project?", "What is What’s Using My PC?", "Can I download Panorama?", "Who is Scout?"],
+        a: "Panorama is a Windows app David came up with and directs, built with the help of AI. It shows which apps are using a computer and lets the user go back to a slowdown they missed. Scout, the owl in the app, explains what changed in plain language. The first version was called What’s Using My PC. Panorama is in private preview, so there is no public download yet." },
       { id: "mods", q: "What are David’s side projects?", also: ["What has he built?", "Tell me about his game mods", "What are the Satisfactory mods?"],
         a: "In his spare time he makes mods for Satisfactory, a factory-building game. They’re written in C++, most of them with the help of AI. So far there are {mods}. Each one has a page on the Work tab explaining how it works." },
       { id: "hardest-problem", q: "What’s the hardest technical problem David has solved?", also: ["Give an example of a problem he solved", "Tell me about a difficult problem he fixed", "What is he proudest of solving?"],

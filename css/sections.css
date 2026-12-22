@@ -1,0 +1,299 @@
+/* Sections below the hero. --q on [data-scroll] runs 0 to 1 as the element scrolls into place. */
+@property --tint{syntax:"<color>";inherits:true;initial-value:#2DD4BF}
+[data-scroll]{--q:1}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px}
+.under{text-decoration:underline;text-underline-offset:3px;text-decoration-color:#ffffff59;transition:text-decoration-color .2s ease}
+.under:hover{text-decoration-color:currentColor}
+/* a short list set as one quiet line, ruled between the items */
+/* a divider stands between two neighbours on a line and never at the start of one: every item has its divider on the left,
+   and the list is drawn one step to the left and cut there, which hides the first divider of each line */
+.facts{display:flex;flex-wrap:wrap;gap:8px 0;margin-left:-16px;overflow:hidden;font-size:.94rem;color:#cfd4dc}
+.facts li{padding:0 16px;margin-left:-1px;border-left:1px solid #ffffff2b}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags li{padding:7px 12px;border-radius:8px;box-shadow:inset 0 0 0 1px #ffffff24;font-size:.88rem;color:#d7dce3}
+.spec>div{display:grid;grid-template-columns:minmax(120px,220px) 1fr;gap:6px 28px;padding:16px 0;border-top:1px solid #ffffff14}
+.spec dt{font-weight:650}
+.spec dd{color:#c9cfd8}
+h3,h4,h5{margin:0;font-weight:650;letter-spacing:-.01em}
+
+/* pictures */
+figure figcaption{margin-top:10px;font-size:.86rem;color:var(--mut)}
+.shots{display:flex;gap:18px;margin-top:18px}
+.shots figure{flex:1 1 0;min-width:0}
+.zoomable{display:block;width:100%;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px #ffffff17;cursor:zoom-in;background:#0b0d12}
+.zoomable img{width:100%;height:auto;transition:transform .6s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.zoomable:hover img{transform:scale(1.025)}}
+.film{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px #ffffff17;background:#0b0d12}
+.film video{width:100%;height:100%;object-fit:cover}
+.hold{position:absolute;right:12px;bottom:12px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#000000b3;box-shadow:inset 0 0 0 1px #ffffff33;transition:transform .16s var(--ease-out),background-color .2s ease}
+.hold svg{width:13px;height:13px;fill:#fff}
+.hold:active{transform:scale(.94)}
+.hold::after{content:"";position:absolute;inset:-2px}
+.zoom{padding:0;border:0;background:none;color:var(--ink);max-width:min(96vw,1700px);max-height:96vh;overflow:visible}
+.zoom::backdrop{background:#04060aeb}
+.zoom[open]{animation:zoomIn .28s var(--ease-out)}
+@keyframes zoomIn{from{opacity:0;transform:scale(.97)}}
+.zoom-pic{max-height:84vh;overflow:auto;border-radius:12px;box-shadow:0 0 0 1px #ffffff1f}
+.zoom img{max-height:84vh;width:auto;margin:auto}
+.zoom p{margin-top:12px;text-align:center;font-size:.92rem;color:#c9cfd8}
+.zoom .x{position:absolute;right:0;top:-44px;padding:8px 14px;border-radius:9px;background:#ffffff14;font-weight:500;font-size:.9rem}
+@media (max-width:760px){.zoom img{max-width:none;width:210vw;max-height:none}.zoom-pic{max-height:74vh}}
+
+/* ================= David Bot ================= */
+.bot{--tint:#8B93FF}
+.bot-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(36px,6vw,110px);align-items:center}
+.bot-say{margin-top:clamp(20px,2.6vw,34px);font-size:clamp(1.2rem,1.9vw,1.85rem);font-weight:500;line-height:1.38;letter-spacing:-.012em;max-width:26em}
+/* the words light up as the paragraph comes up from the bottom edge, and the last one is lit before it reaches the middle of
+   the screen: wherever a reader stops to read it, all of it is at full strength */
+.bot-copy .facts{margin-top:28px}
+.bot-copy .link{margin-top:26px}
+/* the panel stands square to the reader. Its light answers what the assistant is doing: brighter while it looks for an answer */
+.bot-stage{position:relative;isolation:isolate}
+.bot-stage::before{content:"";position:absolute;left:3%;right:3%;top:calc(100% - 12px);height:28px;z-index:-1;pointer-events:none;background:radial-gradient(50% 50% at 50% 50%,#000000cc,#00000052 50%,transparent 74%)}
+.bot-stage::after{content:"";position:absolute;left:-8%;right:-8%;top:calc(100% + 2px);height:150px;z-index:-2;pointer-events:none;background:radial-gradient(46% 100% at 50% 0,#6f78ff33,#6f78ff12 46%,transparent 76%);opacity:.6;transition:opacity .6s ease}
+.bot-stage:has(.chat.thinking)::after,.bot-stage:has(.chat.lit)::after{opacity:1}
+.chat{--mx:50%;--my:0%;position:relative;border-radius:20px;background:linear-gradient(180deg,#1b1d2b,#13141f 60%,#0f1019);isolation:isolate;overflow:hidden;
+  box-shadow:inset 0 1px 0 #ffffff24,0 0 0 1px #ffffff14,0 60px 120px -60px #000,0 0 150px -70px #6f78ff;transition:box-shadow .6s ease}
+.chat.thinking{box-shadow:inset 0 1px 0 #ffffff33,0 0 0 1px #8b93ff4d,0 60px 120px -60px #000,0 0 170px -50px #6f78ff}
+.chat.lit{box-shadow:inset 0 1px 0 #ffffff33,0 0 0 1px #8b93ff66,0 60px 120px -60px #000,0 0 170px -46px #6f78ff}
+.chat::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(520px circle at var(--mx) var(--my),#8b93ff26,transparent 62%)}
+.chat-head{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid #ffffff12}
+.chat-head b{display:block;font-weight:650;line-height:1.2}
+.chat-head small{display:block;margin-top:2px;font-size:.82rem;color:var(--mut)}
+.av{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#090b0f;box-shadow:inset 0 0 0 1px #ffffff26}
+.chat-head .av{width:36px;height:36px}
+/* its status light pulses while it looks for an answer */
+[data-sig=bot] .chat.thinking .st{animation:st 1s ease-in-out infinite}
+@keyframes st{50%{opacity:.3}}
+.log .wd{animation:word .4s ease both}
+@keyframes word{from{opacity:0;filter:blur(4px)}}
+.av svg{width:17px;height:auto;fill:var(--ink)}
+.av rect{fill:var(--teal)}
+.log{display:flex;flex-direction:column;gap:12px;height:clamp(300px,48vh,440px);padding:20px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#ffffff33 transparent;transition:height .55s var(--ease-out);outline-offset:-4px;
+  /* what scrolls out of the log leaves through a short fade, not a hard cut */
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%)}
+.log .a,.log .q{max-width:min(90%,66ch);padding:12px 15px;font-size:.96rem;line-height:1.55;transition:opacity .3s ease,transform .4s var(--ease-out)}
+@starting-style{.log .a,.log .q{opacity:0;transform:translateY(10px) scale(.98)}}
+.log .a{position:relative;align-self:flex-start;padding-left:56px;border-radius:16px 16px 16px 5px;background:#ffffff0f;box-shadow:inset 0 0 0 1px #ffffff0f;transform-origin:0 100%}
+.log .a .av{position:absolute;left:12px;top:10px}
+.log .a small{display:block;margin-top:8px;font-size:.82rem;color:var(--mut)}
+.log .q{align-self:flex-end;border-radius:16px 16px 5px 16px;background:linear-gradient(180deg,#3b4080,#2d3166);box-shadow:inset 0 1px 0 #ffffff26;transform-origin:100% 100%}
+.log .wait{color:var(--mut)}
+.dots{display:inline-flex;gap:4px;margin-left:8px;vertical-align:middle}
+.dots i{width:5px;height:5px;border-radius:50%;background:currentColor;animation:dot 1s ease-in-out infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.chips,.picks{display:flex;flex-wrap:wrap;gap:8px}
+.chips button,.picks button{position:relative}
+.chips button::after,.picks button::after{content:"";position:absolute;inset:-4px 0}          /* taps: 44 px tall, drawn size unchanged */
+.chips{margin-top:4px}.picks{margin-top:12px}
+.chips button,.picks button{padding:9px 13px;border-radius:10px;line-height:1.4;box-shadow:inset 0 0 0 1px #ffffff2e;font-size:.86rem;text-align:left;color:#dfe3ea;transition:box-shadow .2s ease,background-color .2s ease,transform .16s var(--ease-out)}
+@starting-style{.chips button{opacity:0;transform:translateY(6px)}}
+.chips button{transition:box-shadow .2s ease,background-color .2s ease,transform .3s var(--ease-out),opacity .3s ease}
+.chips button:nth-child(2){transition-delay:0s,0s,.04s,.04s}.chips button:nth-child(3){transition-delay:0s,0s,.08s,.08s}.chips button:nth-child(4){transition-delay:0s,0s,.11s,.11s}.chips button:nth-child(5){transition-delay:0s,0s,.14s,.14s}
+.chips button:active,.picks button:active{transform:scale(.97);transition-delay:0s}
+@media (hover:hover) and (pointer:fine){.chips button:hover,.picks button:hover{box-shadow:inset 0 0 0 1px #8b93ff;background:#8b93ff1f}}
+#botForm{display:flex;gap:10px;padding:14px;border-top:1px solid #ffffff12;background:#0000002e}
+#botQ{flex:1;min-width:0;padding:13px 15px;border-radius:12px;border:1px solid #ffffff24;background:#0a0c11;color:var(--ink);font:inherit;font-size:1rem;transition:border-color .2s ease,box-shadow .25s ease}
+#botQ::placeholder{color:#7d8592}
+#botQ:focus{outline:0;border-color:var(--teal);box-shadow:0 0 0 4px #2dd4bf26}
+#botQ:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+#botForm .btn{padding:12px 16px}
+/* narrow screens: the arrow alone, so the whole prompt in the box can be read */
+@media (max-width:480px){#botForm .btn{padding:12px 14px}#botForm .btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+#botForm .btn:disabled{opacity:.55;cursor:default}
+
+/* ================= About ================= */
+/* everything in this chapter stands on two edges: the page's own, and one a fixed step to its right */
+.about{--tint:#E6C9A8;--side:clamp(200px,24vw,340px);--sgap:clamp(28px,5vw,80px)}
+.about-top{display:grid;grid-template-columns:var(--side) minmax(0,1fr);gap:var(--sgap);align-items:center}
+.about-panel .spec>div{grid-template-columns:var(--side) 1fr;gap:6px var(--sgap)}
+.portrait{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/5;background:#1b1714;box-shadow:0 0 0 1px #ffffff14,0 50px 110px -56px #000}
+.portrait img{width:100%;height:100%;object-fit:cover;transform:scale(calc(1.14 - .14*var(--q)));filter:saturate(calc(.55 + .45*var(--q)))}
+.about-copy .h2{font-size:clamp(1.9rem,3.5vw,3.5rem);line-height:1.08;max-width:17em}
+.about-copy p{margin-top:20px;max-width:60ch;color:#d3d7de;font-size:clamp(1rem,1.15vw,1.14rem)}
+.about-tabs{position:relative;display:flex;gap:clamp(20px,3vw,40px);margin-top:clamp(56px,7vw,104px);border-bottom:1px solid #ffffff17;overflow-x:auto;scrollbar-width:none}
+.about-tabs::-webkit-scrollbar{display:none}
+.about-tabs button:focus-visible{outline-offset:-2px}
+.about-tabs button{flex:none;min-width:44px;padding:14px 2px 16px;font-weight:500;color:var(--mut);white-space:nowrap;transition:color .2s ease}
+.about-tabs [aria-selected=true]{color:var(--ink)}
+.about-tabs .ink{position:absolute;left:0;bottom:0;width:1px;height:2px;background:var(--teal);box-shadow:0 0 12px var(--teal);transform-origin:0 50%;transition:transform .32s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.about-tabs button:hover{color:var(--ink)}}
+.about-panel{padding-top:clamp(28px,3.4vw,48px);outline-offset:8px}
+.about-panel:not([hidden]){animation:panel .5s var(--ease-out)}
+@keyframes panel{from{opacity:0;transform:translateY(12px)}}
+/* the career line: solid up to now, dashed ahead; a small square marks the chosen stop */
+.career{margin-top:clamp(56px,7vw,104px)}
+.career-h{font-size:1.02rem;color:var(--mut);font-weight:500;margin-bottom:38px}
+.line{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));padding-top:34px}
+.line .track{position:absolute;left:0;right:0;top:10px;height:2px;pointer-events:none;
+  background:linear-gradient(90deg,#8f8a84 0,#8f8a84 calc(var(--upto)/var(--n)*100%),transparent 0),repeating-linear-gradient(90deg,#8f8a84 0 6px,transparent 6px 14px);opacity:.55}
+.line .done{position:absolute;left:0;right:0;top:10px;height:2px;pointer-events:none;background:linear-gradient(90deg,#2dd4bf40,var(--teal));transform:scaleX(calc(var(--at)*min(1,var(--q)*2.2)/var(--n)));transform-origin:0 50%;transition:transform .34s var(--ease-out);box-shadow:0 0 12px #2dd4bf66}
+.line .seat{position:absolute;left:0;right:0;top:11px;height:0;pointer-events:none;transform:translateX(calc(var(--at)*min(1,var(--q)*2.2)/var(--n)*100%));transition:transform .34s var(--ease-out)}
+.line .seat::before{content:"";position:absolute;left:-1px;top:-6px;width:12px;height:12px;border-radius:2.5px;background:#171411;box-shadow:inset 0 0 0 1.5px #a09a92;transition:background-color .5s ease,box-shadow .5s ease}
+[data-sig=about] .line .seat::before{background:var(--teal);box-shadow:0 0 0 1px #7df0e0,0 0 14px #2dd4bf99}
+[data-sig=about] .line .done{box-shadow:0 0 16px #2dd4bf8c}
+.node{position:relative;text-align:left;padding:4px 20px 4px 0;color:var(--mut);transition:color .25s ease}
+.node .dot{position:absolute;left:0;top:-29px;width:10px;height:10px;border-radius:50%;background:#171411;box-shadow:inset 0 0 0 2px #a09a92;transition:box-shadow .3s ease,scale .3s var(--ease-out)}
+.node.ahead .dot{box-shadow:inset 0 0 0 1.5px #a09a9299}
+.node[aria-selected=true] .dot{box-shadow:inset 0 0 0 2px var(--teal)}
+.node small{display:block;font-size:.84rem}
+.node.now small{color:var(--teal)}
+.node b{display:block;margin-top:3px;font-size:clamp(1rem,1.25vw,1.16rem);font-weight:650;line-height:1.25;color:#b9bec7;transition:color .25s ease}
+.node[aria-selected=true] b{color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.node:hover b{color:var(--ink)}.node:hover .dot{scale:1.3}}
+.stop{display:grid;grid-template-columns:var(--side) 1fr;gap:10px var(--sgap);margin-top:clamp(28px,3.2vw,44px);padding-top:clamp(24px,3vw,36px);border-top:1px solid #ffffff14;min-height:11.5em;outline-offset:8px}
+.stop.in{animation:panel .5s var(--ease-out)}
+.stop-top h3{font-size:1.3rem}
+.stop-top p{color:#c9cfd8}
+.when{color:var(--mut)!important;font-size:.9rem}
+.stop-lead{font-size:clamp(1.04rem,1.3vw,1.2rem);line-height:1.5;color:#e4e7ec;max-width:60ch}
+.stop-lead+.points{margin-top:14px}
+.points li{position:relative;padding-left:18px;color:#d3d7de;max-width:70ch}
+.points li+li{margin-top:8px}
+.points li::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:1px;background:var(--mut)}
+.about-panel>.note{margin-top:16px}
+.learn{margin-top:36px;padding-top:28px;border-top:1px solid #ffffff14;display:grid;grid-template-columns:var(--side) minmax(0,1fr);gap:12px var(--sgap)}
+.learn h3{grid-row:1/span 2;margin:0;font-size:1rem;font-weight:650;color:var(--ink)}
+.learn p,.learn .facts{grid-column:2;max-width:70ch}
+.block .facts+.note{margin-top:14px}
+.learn p{color:#c9cfd8}
+.block h3{font-size:1.02rem;color:var(--mut);font-weight:500;margin-bottom:14px}
+.block+.block,.pair{margin-top:40px}
+.block h4{font-size:1.02rem}
+.block p{color:#c9cfd8}
+.block .note{margin-top:12px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:36px clamp(28px,5vw,80px)}
+.pair .block+.block{margin-top:0}
+.prog .of{display:flex;justify-content:space-between;gap:16px;margin-top:4px;font-size:.9rem;color:var(--mut)}
+.meter{display:flex;gap:6px;margin-top:12px;max-width:520px}
+.meter i{flex:1;height:6px;border-radius:3px;background:#ffffff1f}
+.meter i.on{background:var(--teal);box-shadow:0 0 12px #2dd4bf80}
+.certs li{display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,170px) 86px 60px;gap:6px 20px;align-items:baseline;padding:14px 0;border-top:1px solid #ffffff12}
+.certs span{color:#c9cfd8;font-size:.92rem}
+.certs a{justify-self:end;font-size:.92rem}
+.goal{font-size:clamp(1.5rem,2.7vw,2.5rem);font-weight:650;letter-spacing:-.025em;line-height:1.15;max-width:22em}
+.goal+.pair{margin-top:44px}
+.block p+p{margin-top:12px}
+
+/* ================= Contact ================= */
+.contact{position:relative;isolation:isolate;overflow:clip;padding-bottom:clamp(70px,10vh,130px)}
+/* The room from the hero, seen from the front: it is moved in here when the page gets this far (js/site.js).
+   The section has its full size from the first paint, whether the room has arrived yet or not: "still" is decided
+   before anything is drawn (index.html), so nothing here changes size when the room moves in. */
+.finale{position:absolute;inset:0;z-index:-1;display:none;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 26%,#000 88%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 26%,#000 88%,transparent 100%)}
+.finale-on .finale,.still .finale{display:block}
+/* without the live room, a finished picture of the same view stands in its place (js/sections.js picks the shape) */
+.fin-still{display:none}
+.still .fin-still{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72.5% 50%}
+.still .fin-still:not([src]){visibility:hidden}
+.contact{min-height:calc(100svh - 40px);display:flex;align-items:center}
+/* when the light is back in the cube, a line of it runs along the top of the list */
+.ways{position:relative}
+.ways::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;z-index:1;background:linear-gradient(90deg,var(--teal),#2dd4bf00);transform:scaleX(0);transform-origin:0 50%;transition:transform 1.4s var(--ease-out) .25s}
+.landed .ways::before{transform:none}
+.contact-grid{pointer-events:none;display:grid;grid-template-columns:minmax(0,.46fr) minmax(0,.54fr);gap:clamp(36px,7vw,120px);align-items:center}
+.contact-grid>*{pointer-events:auto}      /* the empty half lies over the sculpture, whose cube can be pressed */
+.contact .lede{margin-top:18px}
+.ways{margin-top:clamp(28px,3.4vw,44px);border-bottom:1px solid #ffffff17}
+.ways li{position:relative;display:flex;align-items:center;border-top:1px solid #ffffff17}
+.ways a{flex:1;min-width:0;display:grid;grid-template-columns:110px minmax(0,1fr) auto;align-items:center;gap:14px;padding:19px 0}
+.ways li:has(.copy-btn) a span{padding-right:104px}
+.ways b{font-weight:650}
+.ways a b,.ways a span{transition:transform .25s var(--ease-out),color .2s ease}
+.ways a span{color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ways svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--ease-out)}
+.ways a>svg{color:var(--mut)}
+.copy-btn{position:absolute;right:38px;top:50%;translate:0 -50%;display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:9px;box-shadow:inset 0 0 0 1px #ffffff2e;font-size:.86rem;font-weight:500;transition:box-shadow .2s ease,color .2s ease,scale .16s var(--ease-out)}
+.copy-btn svg{width:15px;height:15px}
+.copy-btn:active{scale:.96}
+.copy-btn.done{color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+@media (hover:hover) and (pointer:fine){
+  .ways a:hover b,.ways a:hover span{transform:translateX(8px)}.ways a:hover span{color:var(--ink)}.ways a:hover>svg{color:var(--teal);transform:translateX(4px)}
+  .copy-btn:hover{box-shadow:inset 0 0 0 1px var(--teal)}
+}
+
+
+/* ================= smaller screens ================= */
+@media (max-width:1080px){
+  .mod-info{grid-template-columns:1fr}
+  .accs{grid-column:1;grid-row:auto}
+}
+/* The contact rows measure their own column, not the window: where it is too narrow for label, address and Copy side by side
+   (phones, and the text column beside the sculpture on small laptops), the label goes above its value, so an address is never cut short. */
+.ways{container:ways/inline-size}
+/* the Copy button keeps its size; the area that takes a tap is larger than what is drawn */
+.copy-btn::after{content:"";position:absolute;inset:-6px}
+@container ways (max-width:32rem){
+  .ways a{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding-block:15px}
+  .ways a b{grid-area:1/1;font-size:.84rem;color:var(--mut);font-weight:500}
+  .ways a span{grid-area:2/1;color:var(--ink);white-space:normal;overflow-wrap:anywhere}
+  .ways a>svg{grid-area:1/2/3/3}
+  .copy-btn span{display:none}
+  .copy-btn{padding:10px;right:34px}
+  .ways li:has(.copy-btn) a span{padding-right:46px}
+}
+@supports not (container-type:inline-size){@media (max-width:1300px){
+  .ways a{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding-block:15px}
+  .ways a b{grid-area:1/1;font-size:.84rem;color:var(--mut);font-weight:500}
+  .ways a span{grid-area:2/1;color:var(--ink);white-space:normal;overflow-wrap:anywhere}
+  .ways a>svg{grid-area:1/2/3/3}
+  .copy-btn span{display:none}
+  .copy-btn{padding:10px;right:34px}
+  .ways li:has(.copy-btn) a span{padding-right:46px}
+}}
+@media (max-width:900px){
+  /* (the contact text keeps its own column on wide screens of any size: the room stands beside it there, and under it on tall ones) */
+  .bot-grid,.mods-head{grid-template-columns:minmax(0,1fr);align-items:start}
+  .rail .pick::before{left:22%;right:22%;top:auto;bottom:0;width:auto;height:3px}
+  .mods-body{grid-template-columns:1fr}
+  .rail{position:relative;top:0;display:flex;gap:8px;overflow-x:auto;margin-inline:calc(-1*var(--gut));padding:4px var(--gut) 10px;scrollbar-width:none;scroll-snap-type:x proximity}
+  .rail::-webkit-scrollbar{display:none}
+  .rail button{flex:none;scroll-snap-align:center;padding:10px 14px 10px 10px;box-shadow:inset 0 0 0 1px #ffffff14}
+  .rail button{padding-left:10px}
+  .about{--side:clamp(140px,24vw,200px)}
+  .about-top{align-items:start}
+  .pair{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+  .shots{flex-direction:column}
+  .about-top,.learn{grid-template-columns:1fr}
+  .learn h3{grid-row:auto}.learn p,.learn .facts{grid-column:auto}
+  .portrait{width:min(62%,240px)}
+  .stop{grid-template-columns:1fr;min-height:0}
+  /* the career line runs down the side */
+  .line{grid-template-columns:1fr;padding:0 0 0 34px;gap:22px}
+  .line .track{left:5px;right:auto;top:8px;bottom:8px;width:2px;height:auto;background:linear-gradient(180deg,#8f8a84 0,#8f8a84 var(--nowy,50%),transparent 0),repeating-linear-gradient(180deg,#8f8a84 0 6px,transparent 6px 14px)}
+  .line .done{left:5px;right:auto;top:8px;bottom:8px;width:2px;height:auto;transform:scaleY(calc(var(--ry,0)*min(1,var(--q)*2.2)));transform-origin:50% 0}
+  .line .seat{left:6px;right:auto;top:8px;bottom:auto;width:0;height:0;transform:translateY(calc(var(--my,0px)*min(1,var(--q)*2.2)))}
+  .line .seat::before{left:-6px;top:-6px}
+  .node .dot{left:-33px;top:9px}
+  .spec>div{grid-template-columns:1fr;gap:2px}
+  .certs li{grid-template-columns:1fr auto;gap:2px 16px}
+  .certs h4{grid-column:1/-1}
+  .certs span.when{display:none}
+  .cmp-fig figcaption{flex-direction:column;gap:2px}
+  .cmp-fig figcaption span:last-child{text-align:left}
+  .log .a,.log .q{max-width:96%}
+}
+@media (prefers-reduced-motion:reduce){
+  .dots i,[data-sig=bot] .chat.thinking .st,.log .wd,.mod-media.wipe .zoomable img,.mod-media.wipe .film video,.mod-media.wipe .cmp{animation:none}
+  .mod-media .zoomable img{transform:none}
+}
+
+/* the same for the closing picture when there is no live scene and the window is wide but small (see css/base.css) */
+@media (min-aspect-ratio:2301/2000) and (max-width:840px){
+  .still .contact{flex-direction:column;align-items:stretch;min-height:0;padding-bottom:0}
+  .still .contact-grid{grid-template-columns:minmax(0,1fr)}
+  .still .finale{order:2;position:relative;inset:auto;aspect-ratio:2400/1005;margin-top:18px;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 84%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 84%,transparent 100%)}
+  .still .fin-still{object-position:50% 50%}
+}
+/* on tall screens the room stands under the contact text instead of behind it */
+@media (max-aspect-ratio:23/20){
+  .contact{display:flex;flex-direction:column;align-items:stretch;min-height:0;padding-bottom:0}
+  .contact-grid{grid-template-columns:minmax(0,1fr)}
+  /* the picture's top and bottom are let go softly: the wall carries on into the page above, and the floor's reflection
+     fades out toward the reader instead of being cut off by the footer */
+  .finale{display:block;order:2;position:relative;inset:auto;height:min(78svh,128vw);margin-top:18px;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 16%,#000 84%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 16%,#000 84%,transparent 100%)}
+}
+

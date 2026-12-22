@@ -1,0 +1,47 @@
+/* Shared by every 3D exhibit (js/stage.js puts one canvas into each .lab) */
+.lab{position:relative;isolation:isolate}
+.lab>canvas{position:absolute;inset:0;width:100%;height:100%;max-width:none;opacity:0;transition:opacity .9s ease;pointer-events:none}
+.lab>canvas.on{opacity:1}
+.lab-off>canvas{display:none}
+
+/* ---- turning the sculpture ---- */
+.hero,.contact{touch-action:pan-y pinch-zoom}
+.grab{cursor:grab}
+.grabbing,.grabbing *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}
+.turn{position:absolute;right:calc((100% - var(--col))/2 - 6px);bottom:max(20px,env(safe-area-inset-bottom));z-index:2;display:flex;align-items:center;gap:14px;min-height:44px;padding:0 6px;color:#c3cad4;font-size:.84rem;font-weight:500;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;border-radius:8px}
+.turn[hidden]{display:none}
+.turn i{position:relative;width:84px;height:18px;background:repeating-linear-gradient(90deg,#ffffff59 0 1px,transparent 1px 7px) 3px 50%/78px 8px no-repeat}
+.turn b{position:absolute;left:50%;top:1px;width:4px;height:16px;margin-left:-2px;border-radius:1px;background:var(--teal)}
+.turn span{transition:opacity .4s ease}
+.turn.used span{opacity:0}
+.turn:is(:hover,:focus-visible) span{opacity:1}
+
+/* ---- the way into Developer Mode ---- */
+.dev-open{position:relative;display:grid;place-items:center;width:38px;height:38px;margin:0 clamp(-22px,-1.4vw,-6px) 0 clamp(-20px,-1.2vw,-4px);border-radius:10px;color:var(--mut);transition:color .2s ease,background-color .2s ease,transform .16s var(--ease-out)}
+.dev-open::after{content:"";position:absolute;inset:-4px -2px}
+.dev-open svg{width:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.dev-open path{transition:stroke .2s ease}
+.dev-open:active{transform:scale(.94)}
+.dev-open[aria-expanded=true]{color:var(--teal);background:#2dd4bf1a}
+@media (hover:hover) and (pointer:fine){.dev-open:hover{color:var(--ink);background:#ffffff0f}}
+@media (max-width:640px){.dev-open{width:32px;margin:0 -6px 0 -8px}.dev-open svg{width:19px}}
+@media (max-width:400px){.top .wrap{gap:12px}.top nav{gap:12px}.top nav a{font-size:.86rem}.cv{padding:8px;font-size:.84rem}}
+
+/* ---- where you are: the header's line and the mark under the menu take the colour of the part you are reading ---- */
+@property --now{syntax:"<color>";inherits:true;initial-value:#2DD4BF}
+:root{transition:--now .6s ease}
+.top .read{position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--now) 22%);transform:scaleX(0);transform-origin:0 50%;will-change:transform;opacity:.9}
+.top nav .ink:not(.peek){background:var(--now);box-shadow:0 0 12px var(--now)}
+.closing{margin-top:clamp(26px,3.4vw,44px);font-size:clamp(1.15rem,1.55vw,1.5rem);font-weight:600;letter-spacing:-.012em;color:#eff1f4;opacity:.62;transition:opacity 1.2s ease .25s}
+.landed .closing,.still .closing{opacity:1}
+
+/* words that stand on the lit wall itself */
+.top nav a{color:#d5dae2}
+.hero .proof{color:#e2e6ec}
+@media (min-width:901px){.contact .ways a span{color:#d0d6de}.contact .lede{color:#e2e6ec}}
+@media (max-width:900px){.hero .proof{color:#fff}}
+.mark,.dev-open,.cv{flex:none}
+@media (max-width:350px){.top .wrap{gap:7px}.top nav{gap:9px}.top nav a{font-size:.8rem}.mark svg{width:32px}.dev-open{width:32px;margin:0 -4px}.cv{padding:7px;font-size:.8rem}}
+/* fingers get at least 44 px, without anything looking bigger */
+@media (pointer:coarse){.dev-open::after{inset:-4px -5px}.pc-rail [role=tab]::before{content:"";position:absolute;inset:0 -8px}.mx-list input{padding-block:12px 10px;margin-block:-12px -10px}}
+html:not(.js) .chapter,html:not(.js) .dev-open{display:none}.no-js{display:flex;gap:24px;padding-block:32px}
