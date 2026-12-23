@@ -1,0 +1,23 @@
+Panorama 1.0.0
+
+By David Pelletier · Windows x64
+
+What’s included
+
+- See live processor, memory and drive activity on the dashboard.
+- Hover over the activity timeline to inspect earlier usage. Select a moment to review the apps active then.
+- Use Scout Insights and the PC Health Report to investigate spikes and changes in memory use.
+- Review startup entries, installed apps, games, large files and the Recycle Bin.
+- Choose optional Scout alerts, use the mini monitor or start a gaming session.
+
+Installation
+
+This build is unsigned. Windows may display an unknown publisher warning.
+
+Allow about 200 MB of free disk space. Exit any running copy of Panorama from the system tray, then open Panorama-Setup-1.0.0-x64.exe. Setup installs for your Windows account and includes the .NET 10 desktop runtime. Choose the shortcuts you want. Starting with Windows is optional.
+
+Privacy and updates
+
+Monitoring runs locally. Detailed activity stays in memory. Optional health history can include app names and covers up to 14 days. Settings and saved reports may remain in %LOCALAPPDATA%\WhatsUsingMyPC after uninstalling.
+
+Feedback drafts can be copied or saved locally. Review any diagnostics before sharing. This version has no online feedback destination or automatic update feed. Install a newer version manually when available.

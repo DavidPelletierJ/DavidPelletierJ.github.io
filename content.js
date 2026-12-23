@@ -78,14 +78,15 @@ const SITE = {
     icon: "img/panorama/scout.webp", scout: "img/panorama/scout-512.webp", owl: "img/panorama/scout-owl.webp", range: "img/world/range.webp",
     text: "A PC slows down, recovers, and leaves you wondering what happened. Panorama shows which apps are using your computer and lets you go back to a slowdown you missed. Scout explains what changed in plain language.",
     // THE ONE PLACE THAT DECIDES WHAT THE SITE OFFERS. While "download" is empty there is no download button anywhere, and the
-    // site shows "status" and "note" instead. For a public release: put the address of the verified installer in "download",
-    // and change "status" and "note" to what a visitor should know before running it. Nothing else has to change.
-    release: { name: "Preview 22", version: "0.22.0", status: "In private preview", note: "There’s no public download.", download: "" },
-    // The app's own screenshots, exactly as supplied with Preview 22. Every reading in them is a sample.
+    // site shows only "status" and "note". For a new version: put its installer, release notes and SHA256SUMS.txt in a folder of
+    // their own under downloads/, and change the lines here. "note" is what a visitor should know before running it.
+    release: { name: "Version 1.0", version: "1.0.0", status: "Official release", note: "Version 1.0 for 64-bit Windows, 54 MB. The installer isn’t signed, so Windows may show an unknown publisher warning.",
+      download: "downloads/panorama/1.0.0/Panorama-Setup-1.0.0-x64.exe", notes: "downloads/panorama/1.0.0/release-notes.txt", sums: "downloads/panorama/1.0.0/SHA256SUMS.txt" },
+    // The app's own screenshots, exactly as supplied with version 1.0. Every reading in them is a sample.
     shots: {
-      dashboard: { src: "img/panorama/dashboard.webp", w: 1070, h: 720, caption: "The dashboard in Preview 22. All readings are samples.", alt: "Panorama’s Home view. Scout, an owl, reports that processor use has settled after a peak of 74.6% at 3:05:41 PM. Below are tiles for processor, memory, graphics and drive activity, and cards for the activity timeline, startup apps, storage and recent installs." },
-      tour: { src: "img/panorama/tour.webp", w: 514, h: 365, caption: "Step 1 of the tour in Preview 22", alt: "A window titled Meet Scout, step 1 of 4, with two tips: see what’s running, and find your way with Ctrl+K" },
-      setup: { src: "img/panorama/setup.webp", w: 750, h: 681, caption: "Setup in Preview 22", alt: "The Install Panorama window. It installs for one Windows account, offers a Start menu and a desktop shortcut, and says Panorama won’t start with Windows unless that is turned on in Settings" },
+      dashboard: { src: "img/panorama/dashboard.webp", w: 1070, h: 720, caption: "The dashboard in version 1.0. All readings are samples.", alt: "Panorama’s Home view. Scout, an owl, reports that processor use has settled after a peak of 74.6% at 6:40:28 PM. Below are tiles for processor, memory, graphics and drive activity, and cards for the activity timeline, startup apps, storage and recent installs." },
+      tour: { src: "img/panorama/tour.webp", w: 514, h: 365, caption: "Step 1 of the tour in version 1.0", alt: "A window titled Meet Scout, step 1 of 4, with two tips: see what’s running, and find your way with Ctrl+K" },
+      setup: { src: "img/panorama/setup.webp", w: 750, h: 681, caption: "Setup in version 1.0", alt: "The Install Panorama window. It installs for one Windows account, offers a Start menu and a desktop shortcut, asks for 200 MB of disk space, and says you can choose in Settings whether Panorama starts with Windows" },
     },
     // The views on the homepage: what the display shows, and the line beside it
     views: [
@@ -93,7 +94,7 @@ const SITE = {
       { key: "activity", name: "Activity", shot: "dashboard", text: "A recorded peak stays on the timeline with the apps behind it. Drag through six minutes of sample readings to see how it built up." },
       { key: "scout", name: "Scout", shot: "dashboard", text: "Scout points out meaningful changes and what to look at next. It can also flag processor or memory use that stays high." },
       { key: "tour", name: "Tour", shot: "tour", text: "A four-step introduction, starting with the dashboard and how to find things." },
-      { key: "setup", name: "Setup", shot: "setup", text: "Setup is for one Windows account. Panorama doesn’t start with Windows unless you turn that on." },
+      { key: "setup", name: "Setup", shot: "setup", text: "Setup is for one Windows account and includes everything Panorama needs. Starting with Windows is optional." },
     ],
   },
 
@@ -418,11 +419,8 @@ const SITE = {
         a: "AI is changing how work in technology gets done, and the result depends on how well you ask. Good prompting means understanding the problem, explaining it clearly, giving the right context and checking the answer. Those skills matter everywhere in IT, and he practices them with every project he builds." },
       { id: "website", q: "How was this website made?", also: ["Who built this site?", "Did he build this site?", "Did he code this website?", "Who made this website?", "How long did this website take to build?", "How many prompts did this website take?", "What tools were used to build this site?"],
         a: "It was built by Claude AI through detailed prompting in December 2026. David directed every part of it in plain language: the content, the look and what each page needed to say. Claude wrote the HTML, CSS and JavaScript and tested the site at desktop and phone sizes, and David reviewed the work and refined it through many rounds of feedback. For David Bot, David answered 15 rounds of interview-style questions, and every one of its answers went live only after he approved it, which is why the bot only replies with his answers, word for word." },
-      // NOT YET APPROVED BY DAVID: rewritten for Panorama Preview 22. The approved answer it replaces described the first version:
-      // "It’s a Windows app David came up with and directed, built in C# with Claude AI. It shows what is using a computer’s storage, memory and startup,
-      // and lets the user turn off startup apps, uninstall programs and delete files. It asks before every change."
       { id: "pc-app", q: "What is Panorama?", also: ["Tell me about his Windows app", "What does his PC app do?", "Has he built an app?", "Has he made any software?", "What is his C# project?", "What is What’s Using My PC?", "Can I download Panorama?", "Who is Scout?"],
-        a: "Panorama is a Windows app David came up with and directs, built with the help of AI. It shows which apps are using a computer and lets the user go back to a slowdown they missed. Scout, the owl in the app, explains what changed in plain language. The first version was called What’s Using My PC. Panorama is in private preview, so there is no public download yet." },
+        a: "Panorama is a Windows app David came up with and directs, built with the help of AI. It shows which apps are using a computer and lets the user go back to a slowdown they missed. Scout, the owl in the app, explains what changed in plain language. The first version was called What’s Using My PC. Version 1.0 is the official release, and it can be downloaded from this website." },
       { id: "mods", q: "What are David’s side projects?", also: ["What has he built?", "Tell me about his game mods", "What are the Satisfactory mods?"],
         a: "In his spare time he makes mods for Satisfactory, a factory-building game. They’re written in C++, most of them with the help of AI. So far there are {mods}. Each one has a page on the Work tab explaining how it works." },
       { id: "hardest-problem", q: "What’s the hardest technical problem David has solved?", also: ["Give an example of a problem he solved", "Tell me about a difficult problem he fixed", "What is he proudest of solving?"],

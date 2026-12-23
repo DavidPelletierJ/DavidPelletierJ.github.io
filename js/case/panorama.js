@@ -1,6 +1,6 @@
 // Panorama's case study: one night on the lake from the homepage. Dusk for the problem, night for Scout and the slowdown, and
 // first light for the results.
-import { esc, I, ext, img } from '../ui.js';
+import { esc, I, ext, file, img } from '../ui.js';
 import { PEAK, COLS, GROUPS, series, total, clock, pct, helpers, leaders } from '../sec-pc.js';
 import { picture, title, facts, rows, ch, crop, enlarge, lead } from './parts.js';
 
@@ -41,7 +41,7 @@ ${ch('peak', { name: C.peak.name, world: 'first', veil: .82 }, `<div class="wrap
 <div class="wrap"><p class="note">${esc(C.peak.note)}</p></div>`)}
 ${ch('keeps', { name: C.keeps.name, world: 'first', veil: .76 }, `<div class="wrap"><div class="kp-head">${title(C.keeps.title)}<p>${esc(C.keeps.text)}</p></div>${rows(C.keeps.rows, 'ledger')}</div>`)}
 ${ch('tested', { name: C.tested.name, world: 'first', veil: .34 }, `<div class="wrap"><div class="ts-head">${title(C.tested.title)}<p>${esc(C.tested.text)}</p></div><p class="ts-big">${esc(C.tested.big)}</p><p class="ts-said">${esc(C.tested.said)}</p><p class="note">${esc(C.tested.note)}</p></div>`)}
-${ch('today', { name: C.today.name, world: 'first', veil: .74 }, `<div class="wrap split"><div>${title(T.title)}<p>${esc(T.text)}</p>${rows([...T.rows, ['Status', `${R.name}, version ${R.version}. ${R.status}.`]], 'spec')}${R.download ? `<div class="actions">${ext(R.download, 'Download for Windows', 'btn', I.down)}</div>` : ''}</div>
+${ch('today', { name: C.today.name, world: 'first', veil: .74 }, `<div class="wrap split"><div>${title(T.title)}<p>${esc(T.text)}</p>${rows([...T.rows, ['Version', `${R.version}. ${R.status}.`]], 'spec')}${R.download ? `<div class="actions">${file(R.download, 'Download for Windows', 'btn')}<a class="link" href="${esc(R.notes)}">Release notes</a><a class="link" href="${esc(R.sums)}">SHA-256 checksum</a></div>` : ''}</div>
 <figure class="unveil">${enlarge(P.shots.setup, `<img src="${esc(P.shots.setup.src)}" alt="${esc(P.shots.setup.alt)}" width="${P.shots.setup.w}" height="${P.shots.setup.h}" loading="lazy">`)}<figcaption>${esc(P.shots.setup.caption)}</figcaption></figure></div>`)}`;
 }
 

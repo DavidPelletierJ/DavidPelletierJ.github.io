@@ -26,7 +26,7 @@ function build(id) {
   const C = CASES[id], n = step(id, 1), p = step(id, -1), N = NEXT[n];
   return `<article class="case case-${id}" data-case="${id}">
 <div class="world" aria-hidden="true"><div class="world-in">${PAGES[id].world.map(w => picture(w, `class="w" data-w="${w}"${w === PAGES[id].world[0] ? ' fetchpriority="high"' : ''}`)).join('')}<i class="veil"></i></div></div>
-${PAGES[id].html(C, S).replace(/Preview 22/g, "Preview\u00a022")}
+${PAGES[id].html(C, S).replace(/ersion 1\.0/g, "ersion\u00a01.0")}
 <nav class="onward" aria-label="More projects">
   <a class="next" href="#${n}" data-next="${n}">
     <span class="next-pic" aria-hidden="true">${picture(N.rest, 'class="a" loading="lazy"')}${picture(N.lit, 'class="b" loading="lazy"')}</span>

@@ -23,6 +23,7 @@
 .pc-status{display:flex;align-items:baseline;gap:10px;margin-top:16px;color:#B4BECA}
 .pc-status span{text-wrap:balance}
 .pc-status b{font-weight:600;color:var(--ink)}
+.pc-status .nb{white-space:nowrap}
 .pc-status>i{flex:none;width:8px;height:8px;border-radius:2px;background:#80EFDC;box-shadow:0 0 14px #80efdc99}
 .pc-views{grid-column:2;grid-row:2;margin-top:clamp(16px,2.8svh,42px)}
 
@@ -132,6 +133,7 @@
   .pc-grid{--w:calc(var(--c)*.61);--perch:104px;column-gap:32px}
   .pc-copy .lede{font-size:1.02rem;line-height:1.55}
   .pc-copy [data-dash]{display:none}
+  .pc-copy .actions .btn{flex:1 1 auto;justify-content:center}
   .pc-rail{gap:0 12px}.pc-rail button{font-size:.9rem}
   .pc-cap{min-height:6em;font-size:.92rem}
   .pc-read{min-height:140px}
@@ -139,7 +141,7 @@
   .pc [data-view=activity] .pc-perch{top:max(calc(var(--pad) + var(--h)*1.66 - 64px),var(--low,0px));width:64px;height:64px}
 }
 /* laptops: both buttons stay on one line */
-@media (min-width:1240px) and (max-width:1540px){.pc-copy .actions{flex-wrap:nowrap;gap:10px}.pc-copy .actions .btn{padding-inline:17px;font-size:.97rem;white-space:nowrap}}
+@media (min-width:1240px) and (max-width:2559px){.pc-copy .actions{flex-wrap:nowrap;gap:10px}.pc-copy .actions .btn{padding-inline:17px;font-size:.97rem;white-space:nowrap}}
 @media (min-width:1240px) and (max-width:1400px){.pc-copy .actions .btn{padding-inline:15px;font-size:.94rem}.pc-copy .actions .btn svg{display:none}}
 /* a short screen (a small laptop) */
 @media (min-width:1000px) and (max-height:800px){.pc-show{--pad:16px}.pc-copy{padding-top:6px}.pc-copy .lede{margin-top:12px;font-size:1.04rem}.pc-views{margin-top:16px}.pc-status{margin-top:12px}}

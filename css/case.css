@@ -160,6 +160,9 @@ body.sheet-on{overflow:hidden}
 .ch .spec{margin-top:clamp(26px,3vw,46px)}
 .today figure{max-width:620px;justify-self:end;width:100%}
 .case .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.case .actions:has(>.link){align-items:center;gap:14px 24px}
+.case .actions>.link{margin:0}.case .actions>.link::after{transform:none;opacity:.4;transition:opacity .2s}
+.case .actions>.link:hover::after,.case .actions>.link:focus-visible::after{opacity:1}
 
 /* ---- Factory Link ---- */
 .panel .reel{margin-top:clamp(36px,4.6vw,76px)}

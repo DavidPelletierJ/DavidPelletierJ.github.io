@@ -4,7 +4,7 @@ export const CASES = {
   "panorama": {
     title: "Panorama", sub: "What’s Using My PC?",
     line: "How an app that explained a full drive became one that can explain a slow PC.",
-    facts: ["Windows app", "Preview 22", "In private preview"],
+    facts: ["Windows app", "Version 1.0", "Official release"],
     next: "A Windows app that shows what your PC is doing, and what it was doing when it slowed down.",
     problem: { name: "The problem", big: "A full or slow PC rarely tells you why.", text: "Many cleanup tools decide for you. I wanted the opposite: show the evidence first, then leave every decision to the person using it." },
     gap: {
@@ -31,11 +31,11 @@ export const CASES = {
     evidence: {
       name: "Evidence first", title: "Evidence first, then a decision",
       text: "The first version, What’s Using My PC, asked before every change, and nothing was selected for you.",
-      label: "Details from Preview 22: the dashboard, the tour and Setup. All readings are samples.",
+      label: "Details from version 1.0: the dashboard, the tour and Setup. All readings are samples.",
       shots: [
-        { src: "img/panorama/evidence-dashboard.webp", size: [638, 336], title: "What was measured", caption: "The latest event, with its reading and its time.", alt: "Part of Panorama’s dashboard. The latest event is a CPU event of 74.6% at 3:05:41 PM. Beside it are the processor at 27.1%, memory at 9.50 GB, an activity timeline with 2 events today, and a storage review with 2.4 GB to review" },
+        { src: "img/panorama/evidence-dashboard.webp", size: [638, 336], title: "What was measured", caption: "The latest event, with its reading and its time.", alt: "Part of Panorama’s dashboard. The latest event is a CPU event of 74.6% at 6:40:28 PM. Beside it are the processor at 27.1%, memory at 9.50 GB, an activity timeline with 2 events today, and a storage review with 2.4 GB to review" },
         { src: "img/panorama/evidence-tour.webp", size: [514, 365], title: "What’s behind it", caption: "Expand an app to see the helpers it launched.", alt: "The first step of Panorama’s tour, titled Meet Scout. It explains that a sensor on Home and an app in Running apps can be expanded, and that Ctrl+K searches Panorama" },
-        { src: "img/panorama/evidence-setup.webp", size: [711, 274], title: "What you decide", caption: "Where shortcuts go, and whether Panorama starts with Windows.", alt: "Part of Panorama’s Setup. It asks where you would like shortcuts, with the Start menu selected and the desktop not, and says Panorama won’t start with Windows unless you turn that on in Settings" },
+        { src: "img/panorama/evidence-setup.webp", size: [711, 274], title: "What you decide", caption: "Where shortcuts go, and whether Panorama starts with Windows.", alt: "Part of Panorama’s Setup. It asks where you would like shortcuts, with the Start menu selected and the desktop not, and says you can choose in Settings whether Panorama starts with Windows" },
       ],
       link: ["https://github.com/DavidPelletierJ/WhatsUsingMyPC", "The first version’s code on GitHub"],
     },
@@ -48,15 +48,15 @@ export const CASES = {
         { at: [227, 543, 817, 95], phone: [227, 543, 404, 95], title: "Where the space went", text: "The question the first version was built around still has its own place.", alt: "Two cards from the dashboard: storage review with 2.4 GB to review, and the most recent installs" },
       ],
       also: "Also inside: a hardware dashboard, a mini monitor, a PC Health Report, and a Gaming Mode that scans less often.",
-      note: "Cut from the Preview 22 dashboard. All readings are samples.",
+      note: "Cut from the version 1.0 dashboard. All readings are samples.",
     },
     scout: {
       name: "Scout", title: "Scout explains what changed",
       text: "Numbers show that something happened. Scout says what it was in a sentence, with the reading, the time and a way back to the peak.",
       more: "Scout can also flag processor or memory use that stays high. Desktop alerts are optional.",
       at: [227, 151, 817, 159], phone: [227, 151, 470, 159],
-      alt: "Scout’s message on the dashboard: CPU use has settled. Usage fell from 74.6% at 3:05:41 PM to 19.5%. Scout is still watching. Review the peak.",
-      note: "Scout’s message in Preview 22, with sample readings.",
+      alt: "Scout’s message on the dashboard: CPU use has settled. Usage fell from 74.6% at 6:40:28 PM to 19.5%. Scout is still watching. Review the peak.",
+      note: "Scout’s message in version 1.0, with sample readings.",
     },
     peak: {
       name: "The slowdown you missed", title: "Going back to a slowdown you missed",
@@ -65,7 +65,7 @@ export const CASES = {
     },
     keeps: {
       name: "What it keeps", title: "What it keeps, and who decides",
-      text: "Monitoring happens on your PC. This build has no analytics and no live feed.",
+      text: "Monitoring happens on your PC. This version has no online feedback and no automatic updates.",
       rows: [
         ["Detailed timeline", "This session only"],
         ["Recent alerts", "This session only"],
@@ -73,23 +73,24 @@ export const CASES = {
         ["Desktop alerts", "Optional"],
         ["Diagnostics", "Optional"],
         ["Feedback", "Copied or saved by you"],
-        ["Starting with Windows", "Off, unless you turn it on in Settings"],
+        ["Starting with Windows", "Optional. You choose in Settings."],
       ],
     },
     tested: {
       name: "Testing", title: "Tested where nothing could be lost",
       text: "Features that change or remove things were tested in Windows Sandbox with made-up apps and files.",
       big: "90.3 GB", said: "On my own PC, uninstalling one game through Windows freed 90.3 GB, and the app measured the difference.",
-      note: "Results from the first version on one PC, mine. They aren’t a promise of what yours would free, or measurements of Preview 22.",
+      note: "Results from the first version on one PC, mine. They aren’t a promise of what yours would free, or measurements of version 1.0.",
     },
     today: {
       name: "Today", title: "Panorama today",
-      text: "Preview 22 is a private test build. Before a public release, it needs a signed installer and a permanent place to download it.",
+      text: "Version 1.0 is the official release. The installer isn’t signed, so Windows may show an unknown publisher warning.",
       rows: [
         ["My part", "This was my idea, and I direct what it does and how it should behave."],
         ["Development", "AI-assisted. The first version was built in C# with Claude AI."],
-        ["Runs on", "64-bit Windows"],
-        ["Setup", "Installs for one Windows account"],
+        ["Runs on", "64-bit Windows, with about 200 MB of free space"],
+        ["Setup", "Installs for one Windows account, with everything it needs"],
+        ["Updates", "Installed by hand when there’s a new version"],
       ],
     },
   },

@@ -14,6 +14,8 @@ export const I = {
   copy: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 7.5h8.5V16H7.5zM4 12.5V4h8.5"/></svg>',
   play: 'M3 1l10 6-10 6z', pause: 'M2 1h3.5v12H2zM8.5 1H12v12H8.5z',
 };
+/** a file the site itself offers */
+export const file = (u, t, cls = '') => u ? `<a class="${cls}" href="${esc(u)}" download><span>${t}</span>${I.down}</a>` : '';
 export const ext = (u, t, cls = '', icon = I.out) => /^https?:\/\//i.test(u || '') ? `<a class="${cls}" href="${esc(u)}" target="_blank" rel="noopener"><span>${t}</span>${icon}</a>` : '';
 export const spec = rows => `<dl class="spec">${rows.map(r => `<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl>`;
 export const tags = list => `<ul class="tags">${list.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`;

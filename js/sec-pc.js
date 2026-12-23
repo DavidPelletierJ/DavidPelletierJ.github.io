@@ -1,12 +1,12 @@
-import { S, esc, reduce, fine, I, ext, h2, tabs, enlarge } from './ui.js';
+import { S, esc, reduce, fine, I, file, h2, tabs, enlarge } from './ui.js';
 import { lab } from './labs.js';
 
 /* ---------- Panorama: the showcase ----------
    The display holds the app's own screenshots and nothing else. The range in front of it is an illustration: six minutes of
-   made-up readings that tell the same story as the sample readings in the screenshot (74.6% at 3:05:41 PM, settled at 19.5%).
+   made-up readings that tell the same story as the sample readings in the screenshot (74.6% at 6:40:28 PM, settled at 19.5%).
    All of the words, the readings and the views are here; js/lab/panorama.js draws the place they stand in. */
 export const PEAK = 30, COLS = 48;
-const STEP = 8, PEAK_AT = 15 * 3600 + 5 * 60 + 41;      // a column is 8 seconds
+const STEP = 8, PEAK_AT = 18 * 3600 + 40 * 60 + 28;      // a column is 8 seconds
 // the app groups, back to front: [name, helpers, what it always uses, humps of [when, rise, fall, how much]]
 export const GROUPS = [
   ['Video export', 3, .5, [[30, 3.1, 2.1, 42], [12, 2.6, 2.6, 9]]],
@@ -40,13 +40,13 @@ export function pc(el) {
   ${h2('pcTitle', P.title)}
   <p class="pc-sub">${esc(P.sub)}</p>
   <p class="lede">${esc(P.text)}</p>
-  <div class="actions"><a class="btn" href="#${esc(P.id)}" data-magnetic><span>Explore Panorama</span>${I.arrow}</a>${R.download ? ext(R.download, 'Download for Windows', 'btn ghost', I.down) : '<button type="button" class="btn ghost" data-dash>View the dashboard</button>'}</div>
-  <p class="note pc-status"><i aria-hidden="true"></i><span><b>${esc(R.status)}.</b> ${esc(R.note)}</span></p>
+  <div class="actions">${file(R.download, 'Download for Windows', 'btn')}<a class="btn${R.download ? ' ghost' : ''}" href="#${esc(P.id)}" data-magnetic><span>Explore Panorama</span>${I.arrow}</a>${R.download ? '' : '<button type="button" class="btn ghost" data-dash>View the dashboard</button>'}</div>
+  <p class="note pc-status"><i aria-hidden="true"></i><span><b>${esc(R.status)}.</b> ${esc(R.note).replace("64-bit Windows", "<span class=\"nb\">64-bit</span> Windows")}</span></p>
 </div>
 <div class="pc-room lab" id="pcRoom"><div class="pc-tip" aria-hidden="true"><b></b><span></span></div></div>
 <div class="pc-app" id="pcPanel" role="tabpanel" aria-labelledby="pcTab0">${shot('dashboard', 'full')}${shot('tour', 'set')}${shot('setup', 'set tall')}</div>
 <div class="pc-time">
-  <div class="pc-ticks" aria-hidden="true">${[2, 3, 4, 5, 6, 7].map(m => `<i style="left:${(((15 * 3600 + m * 60 - PEAK_AT) / STEP + PEAK + .5) / COLS * 100).toFixed(2)}%">3:0${m}</i>`).join('')}<b style="left:${((PEAK + .5) / COLS * 100).toFixed(2)}%"></b></div>
+  <div class="pc-ticks" aria-hidden="true">${[37, 38, 39, 40, 41, 42].map(m => `<i style="left:${(((18 * 3600 + m * 60 - PEAK_AT) / STEP + PEAK + .5) / COLS * 100).toFixed(2)}%">6:${m}</i>`).join('')}<b style="left:${((PEAK + .5) / COLS * 100).toFixed(2)}%"></b></div>
   <input type="range" id="pcTime" min="0" max="${COLS - 1}" value="${PEAK}" step="1" aria-label="Move through six minutes of sample readings">
 </div>
 <div class="pc-views">
