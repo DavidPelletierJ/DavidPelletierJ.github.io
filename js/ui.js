@@ -23,9 +23,11 @@ export const tags = list => `<ul class="tags">${list.map(t => `<li>${esc(t)}</li
 export const h2 = (id, text) => `<h2 class="h2 rise" id="${id}"><span><b>${esc(text)}</b></span></h2>`;
 export const img = (s, extra = '') => `<img loading="lazy" decoding="async" src="${esc(s.src)}" alt="${esc(s.alt)}" width="${+s.size[0]}" height="${+s.size[1]}"${extra}>`;
 export const moving = s => s.video && !reduce;
+// a video with a file of its own for phones and tablets, some of which can't play 120 frames a second
+const reel = s => s.touch && matchMedia('(pointer:coarse)').matches ? s.touch : s.video;
 // A picture or a short preview video, with its caption. Pictures open larger when selected.
 export const figure = (s, cls = '') => moving(s)
-  ? `<figure class="${cls}"><div class="film" style="aspect-ratio:${s.size[0]}/${s.size[1]}"><video src="${esc(s.video)}" poster="${esc(s.poster)}" aria-label="${esc(s.alt)}" muted loop playsinline preload="none"></video><button type="button" class="hold"></button></div><figcaption>${esc(s.caption)}</figcaption></figure>`
+  ? `<figure class="${cls}"><div class="film" style="aspect-ratio:${s.size[0]}/${s.size[1]}"><video src="${esc(reel(s))}" poster="${esc(s.poster)}" aria-label="${esc(s.alt)}" muted loop playsinline preload="none"></video><button type="button" class="hold"></button></div><figcaption>${esc(s.caption)}</figcaption></figure>`
   : `<figure class="${cls}" style="flex-grow:${s.size[0] / s.size[1]}"><button type="button" class="zoomable" aria-label="Enlarge: ${esc(s.fullCaption || s.caption)}" data-caption="${esc(s.fullCaption || s.caption)}"${s.full ? ` data-full="${esc(s.full)}"` : ''}>${img(s)}</button><figcaption>${esc(s.caption)}</figcaption></figure>`;
 
 /* ---------- preview videos: play only while on screen, and stay paused once paused ---------- */
